@@ -1,0 +1,1427 @@
+:root {
+  --font-spiel: 'Fredoka', 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+.rallye-kabinett {
+  isolation: isolate;
+  color: #f7faff;
+  font-family: var(--font-spiel);
+  background: radial-gradient(120% 90% at 0 0, #1c2647 0%, #0b1220 60%);
+  border-radius: 28px;
+  grid-template-columns: 1fr;
+  min-height: clamp(560px, 78vh, 760px);
+  display: grid;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 24px 60px #080e2047, 0 4px 12px #080e2029;
+}
+
+@media (min-width: 52rem) {
+  .rallye-kabinett {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    min-height: clamp(500px, 70vh, 660px);
+  }
+}
+
+.rallye-vorschauBuehne {
+  order: -1;
+  min-height: 300px;
+  position: relative;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(#000 70%, #0000 100%);
+  mask-image: linear-gradient(#000 70%, #0000 100%);
+}
+
+@media (min-width: 52rem) {
+  .rallye-vorschauBuehne {
+    order: 1;
+    min-height: 0;
+    -webkit-mask-image: linear-gradient(90deg, #0000 0%, #000 18%);
+    mask-image: linear-gradient(90deg, #0000 0%, #000 18%);
+  }
+}
+
+.rallye-vorschauLeinwand {
+  position: absolute;
+  inset: 0;
+}
+
+.rallye-tonEcke {
+  z-index: 2;
+  color: #f7faff;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  touch-action: manipulation;
+  background: #0b122099;
+  border: 0;
+  border-radius: 14px;
+  min-height: 44px;
+  padding: 0 16px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  box-shadow: inset 0 0 0 1px #ffffff2e;
+}
+
+.rallye-menue {
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 16px;
+  min-width: 0;
+  padding: 8px 24px 28px;
+  display: flex;
+  position: relative;
+}
+
+@media (min-width: 52rem) {
+  .rallye-menue {
+    padding: 36px 20px 36px 48px;
+  }
+}
+
+@media (min-width: 52rem) and (max-height: 900px) {
+  .rallye-menue {
+    gap: 10px;
+    padding: 16px 12px 16px 32px;
+  }
+  .rallye-kabinett {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+}
+
+.rallye-logo {
+  font-family: var(--font-spiel);
+  letter-spacing: -0.01em;
+  background: linear-gradient(#fff6d6 0%, #ffd23f 45%, #ff8a1f 100%);
+  color: #0000;
+  filter: drop-shadow(0 4px 18px #ffa02859);
+  -webkit-background-clip: text;
+  background-clip: text;
+  margin: 0;
+  font-size: clamp(2.4rem, 1.6rem + 3.2vw, 4rem);
+  font-weight: 700;
+  line-height: 0.95;
+}
+
+.rallye-logoZeile {
+  display: block;
+}
+
+.rallye-unterzeile {
+  color: #9aa8c3;
+  margin: -6px 0 0;
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+.rallye-marke {
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7f8fb0;
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.rallye-wahl {
+  background: #ffffff0f;
+  border-radius: 16px;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  display: inline-flex;
+  box-shadow: inset 0 0 0 1px #ffffff14;
+}
+
+.rallye-chip {
+  color: #c9d6f0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  background: transparent;
+  border: 0;
+  border-radius: 12px;
+  min-width: 46px;
+  min-height: 46px;
+  padding: 0 14px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background-color 0.14s, color 0.14s, transform 0.11s;
+}
+
+.rallye-chip[aria-pressed='true'] {
+  color: #2a1400;
+  background: linear-gradient(#ffe7a3, #ffb52e);
+  box-shadow: 0 3px 10px #ffaa2859;
+}
+
+.rallye-chip:active {
+  transform: scale(0.95);
+}
+
+@media (min-width: 52rem) and (max-height: 900px) {
+  .rallye-chip {
+    padding: 0 11px;
+  }
+}
+
+.rallye-knoepfe {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  display: flex;
+}
+
+.rallye-knopf {
+  letter-spacing: 0.01em;
+  color: #f7faff;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  background: linear-gradient(#2a3a5e 0%, #1a2742 100%);
+  border: 0;
+  border-radius: 18px;
+  min-height: 52px;
+  padding: 0 22px;
+  font-family: inherit;
+  font-size: 1.12rem;
+  font-weight: 600;
+  transition: transform 0.11s, box-shadow 0.11s, filter 0.14s;
+  position: relative;
+  box-shadow: inset 0 1px #ffffff29, 0 5px #0d1528, 0 8px 18px #0000004d;
+}
+
+.rallye-knopf:active {
+  transform: translateY(4px);
+  box-shadow: inset 0 1px #ffffff1f, 0 1px #0d1528, 0 3px 8px #0000004d;
+}
+
+.rallye-haupt {
+  color: #2a1400;
+  background: linear-gradient(#ffe7a3 0%, #ffc531 50%, #ff9d1c 100%);
+  border-radius: 22px;
+  min-height: 62px;
+  padding: 0 38px;
+  font-size: 1.45rem;
+  font-weight: 700;
+  box-shadow: inset 0 2px #ffffffa6, inset 0 -3px #78320040, 0 6px #b85f00, 0 12px 28px #ffa02859;
+}
+
+.rallye-haupt:active {
+  box-shadow: inset 0 2px #ffffff80, 0 2px #b85f00, 0 4px 12px #ffa0284d;
+}
+
+.rallye-knopf:focus-visible,
+.rallye-chip:focus-visible,
+.rallye-tonEcke:focus-visible,
+.rallye-rundKnopf:focus-visible {
+  outline-offset: 3px;
+  outline: 3px solid #ffe7a3;
+}
+
+@media (hover: hover) {
+  .rallye-knopf:hover {
+    filter: brightness(1.12);
+  }
+  .rallye-chip:hover {
+    filter: brightness(1.15);
+  }
+}
+
+.rallye-endePunkte {
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(#fff6d6 0%, #ffd23f 50%, #ff8a1f 100%);
+  color: #0000;
+  -webkit-background-clip: text;
+  background-clip: text;
+  margin: 0;
+  font-size: clamp(3rem, 2rem + 4vw, 4.6rem);
+  font-weight: 700;
+  line-height: 0.95;
+  animation: 0.5s ease-out both rallye-plopp;
+}
+
+.rallye-rekordNeu,
+.rallye-rekordAlt {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.rallye-rekordNeu {
+  color: #2a1400;
+  background: linear-gradient(#fff6d6, #ffc531);
+  border-radius: 14px;
+  padding: 6px 16px;
+  animation: 0.5s ease-out 0.3s both rallye-plopp;
+  box-shadow: 0 6px 20px #ffc53166;
+}
+
+.rallye-rekordAlt {
+  color: #ffe7a3;
+}
+
+.rallye-statRaster {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  max-width: 460px;
+  display: grid;
+}
+
+@media (max-width: 30rem) {
+  .rallye-statRaster {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.rallye-stat {
+  background: #ffffff0f;
+  border-radius: 16px;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 12px 6px;
+  display: flex;
+  box-shadow: inset 0 0 0 1px #ffffff14;
+}
+
+.rallye-statZahl {
+  font-variant-numeric: tabular-nums;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.rallye-statName {
+  color: #9aa8c3;
+  font-size: 0.8rem;
+}
+
+.rallye-fehlerBox {
+  flex-direction: column;
+  gap: 8px;
+  display: flex;
+}
+
+.rallye-fehlerListe {
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+}
+
+.rallye-fehlerEintrag {
+  font-variant-numeric: tabular-nums;
+  background: #ff5a5a29;
+  border-radius: 10px;
+  padding: 6px 12px;
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px #ff78784d;
+}
+
+/* Vollbild-Fahrbühne */
+.rallye-buehne {
+  z-index: 2147483000;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  color: #fff;
+  font-family: var(--font-spiel);
+  background: #d6ebff;
+  font-weight: 700;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.rallye-leinwand {
+  position: absolute;
+  inset: 0;
+}
+
+.rallye-tempoLinien {
+  pointer-events: none;
+  opacity: 0;
+  background: repeating-conic-gradient(at 50% 55%, #ffffff8c 0deg 0.6deg, #0000 0.6deg 7deg);
+  animation: 0.25s linear infinite rallye-linienDrehen;
+  position: absolute;
+  inset: -20%;
+  -webkit-mask-image: radial-gradient(circle at 50% 55%, #0000 28%, #000 62%);
+  mask-image: radial-gradient(circle at 50% 55%, #0000 28%, #000 62%);
+}
+
+@keyframes rallye-linienDrehen {
+  0% {
+    transform: rotate(0) scale(1);
+  }
+  to {
+    transform: rotate(3deg) scale(1.04);
+  }
+}
+
+.rallye-oben {
+  top: max(12px, env(safe-area-inset-top));
+  left: max(12px, env(safe-area-inset-left));
+  right: max(12px, env(safe-area-inset-right));
+  pointer-events: none;
+  grid-template-columns: 1fr auto 1fr;
+  grid-template-areas: 'links mitte rechts';
+  align-items: start;
+  gap: 12px;
+  display: grid;
+  position: absolute;
+}
+
+.rallye-oben > :first-child {
+  grid-area: links;
+}
+.rallye-oben > :nth-child(2) {
+  grid-area: mitte;
+  justify-self: center;
+}
+.rallye-oben > :nth-child(3) {
+  grid-area: rechts;
+}
+
+@media (max-width: 760px) {
+  .rallye-oben {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      'links rechts'
+      'mitte mitte';
+  }
+}
+
+.rallye-rechtsOben {
+  justify-self: end;
+  align-items: center;
+  gap: 8px;
+  display: flex;
+}
+
+.rallye-hilfe {
+  pointer-events: none;
+  gap: 12px;
+  display: flex;
+  position: absolute;
+  bottom: 22%;
+  left: 50%;
+  transform: translate(-50%);
+}
+
+.rallye-hilfeEintrag {
+  white-space: nowrap;
+  background: #0b1220b3;
+  border-radius: 18px;
+  padding: 10px 18px;
+  font-size: clamp(20px, 3vw, 28px);
+  box-shadow: inset 0 0 0 2px #ffffff59;
+}
+
+.rallye-lebenKarte,
+.rallye-punkteKarte {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  background: #0b12209e;
+  border-radius: 18px;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  display: inline-flex;
+  box-shadow: inset 0 0 0 1px #ffffff29;
+}
+
+.rallye-lebenKarte {
+  justify-self: start;
+}
+
+.rallye-herzen {
+  gap: 2px;
+  font-size: 28px;
+  line-height: 1;
+  display: flex;
+}
+
+.rallye-herz {
+  color: #ff4d6d;
+  text-shadow: 0 2px 6px #ff4d6d80;
+}
+
+.rallye-herzWeg {
+  color: #ffffff38;
+  animation: 0.6s ease-out both rallye-herzWeg;
+}
+
+@keyframes rallye-herzWeg {
+  0% {
+    color: #ff4d6d;
+    transform: scale(1.8);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.rallye-levelChip {
+  color: #2a1400;
+  background: linear-gradient(#ffe7a3, #ffb52e);
+  border-radius: 10px;
+  padding: 4px 10px;
+  font-size: 15px;
+}
+
+.rallye-schildChip {
+  font-size: 22px;
+  animation: 0.4s ease-out both rallye-plopp;
+}
+
+.rallye-punkteKarte {
+  justify-self: end;
+}
+
+.rallye-punkteZahl {
+  font-variant-numeric: tabular-nums;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.rallye-serie {
+  background: #ff4d6d;
+  border-radius: 10px;
+  padding: 3px 9px;
+  font-size: 16px;
+  animation: 0.3s ease-out rallye-plopp;
+}
+
+@keyframes rallye-plopp {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.rallye-rundKnopf {
+  color: #fff;
+  pointer-events: auto;
+  cursor: pointer;
+  background: #0b12209e;
+  border: 0;
+  border-radius: 50%;
+  width: 52px;
+  height: 52px;
+  font-family: inherit;
+  font-size: 18px;
+  box-shadow: inset 0 0 0 1px #fff3;
+}
+
+.rallye-anker {
+  pointer-events: none;
+  will-change: transform;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.rallye-heckInnen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: 94vw;
+  transform: translate(-50%, -50%);
+}
+
+.rallye-frageKarte {
+  background: linear-gradient(#26315ce6, #141a33e6);
+  border-radius: 18px;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 180px;
+  padding: 6px 14px 8px;
+  animation: 0.35s cubic-bezier(0.2, 1.4, 0.4, 1) both rallye-frageRein;
+  display: flex;
+  box-shadow: inset 0 0 0 3px #ffd23f, 0 10px 26px #00000059;
+}
+
+.rallye-frageGut {
+  background: linear-gradient(#22c55ef5, #15803df5);
+  animation: 0.35s ease-out both rallye-plopp;
+  box-shadow: inset 0 0 0 3px #bbf7d0, 0 10px 26px #00000059;
+}
+
+.rallye-frageSchlecht {
+  background: linear-gradient(#ef4444f5, #991b1bf5);
+  animation: 0.45s ease-out both rallye-wackeln;
+  box-shadow: inset 0 0 0 3px #fecaca, 0 10px 26px #00000059;
+}
+
+.rallye-frageSchild {
+  background: linear-gradient(#38bdf8f5, #0369a1f5);
+  animation: 0.35s ease-out both rallye-plopp;
+  box-shadow: inset 0 0 0 3px #bae6fd, 0 10px 26px #00000059;
+}
+
+@keyframes rallye-frageRein {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rallye-wackeln {
+  0%,
+  to {
+    transform: translate(0);
+  }
+  20% {
+    transform: translate(-10px);
+  }
+  40% {
+    transform: translate(9px);
+  }
+  60% {
+    transform: translate(-6px);
+  }
+  80% {
+    transform: translate(4px);
+  }
+}
+
+.rallye-frageTitel {
+  opacity: 0.92;
+  font-size: 15px;
+}
+
+.rallye-frageText {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 3px #00000040;
+  font-size: clamp(26px, 3.6vw, 36px);
+  line-height: 1;
+}
+
+.rallye-spurReihe {
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  display: flex;
+}
+
+.rallye-spurChip {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 2px #00000040;
+  border-radius: 10px;
+  flex: 1;
+  min-width: 0;
+  padding: 3px 6px;
+  font-size: 20px;
+  line-height: 1.1;
+  box-shadow: inset 0 0 0 2px #ffffffbf;
+  transition: transform 0.12s ease-out;
+  position: relative;
+}
+
+.rallye-spurChip[data-aktiv='true'] {
+  z-index: 1;
+  transform: scale(1.22);
+  box-shadow: inset 0 0 0 3px #fff, 0 0 0 3px #ffe14d, 0 0 18px #ffe14de6;
+}
+
+.rallye-platzAnzeige {
+  align-items: baseline;
+  gap: 6px;
+  display: flex;
+}
+
+.rallye-platzZahl {
+  color: #ffe14d;
+  font-size: 34px;
+  line-height: 1;
+  animation: 0.35s ease-out both rallye-plopp;
+}
+
+.rallye-platzVon {
+  opacity: 0.9;
+  flex-direction: column;
+  font-size: 13px;
+  line-height: 1.15;
+  display: flex;
+}
+
+.rallye-platzRest {
+  opacity: 0.8;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+}
+
+.rallye-fragePunkte {
+  color: #fff6c2;
+  font-size: 18px;
+}
+
+.rallye-zeitLeiste {
+  background: #ffffff29;
+  border-radius: 4px;
+  width: 100%;
+  height: 8px;
+  overflow: hidden;
+}
+
+.rallye-zeitBalken {
+  transform-origin: 0;
+  background: linear-gradient(90deg, #ffd23f, #3ddc97);
+  border-radius: 4px;
+  width: 100%;
+  height: 100%;
+}
+
+.rallye-zeitBalken[data-knapp='ja'] {
+  background: linear-gradient(90deg, #ff4d4d, #ff9f1c);
+  animation: 0.35s ease-in-out infinite alternate rallye-blinken;
+}
+
+@keyframes rallye-blinken {
+  to {
+    opacity: 0.55;
+  }
+}
+
+.rallye-ticker {
+  top: calc(max(12px, env(safe-area-inset-top)) + 64px);
+  pointer-events: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  display: flex;
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%);
+}
+
+.rallye-hinweis,
+.rallye-kette,
+.rallye-levelMeldung {
+  white-space: nowrap;
+  color: #fff;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  background: #0b12208c;
+  border-radius: 12px;
+  align-items: baseline;
+  gap: 8px;
+  padding: 4px 12px;
+  font-size: 16px;
+  line-height: 1.25;
+  display: inline-flex;
+  box-shadow: inset 0 0 0 1px #ffffff2e;
+}
+
+.rallye-hinweis {
+  animation: 1.3s ease-out both rallye-tickerRein;
+}
+
+.rallye-hinweisSchild {
+  box-shadow: inset 0 0 0 1px #7dd3fccc;
+}
+
+.rallye-hinweisBruch {
+  box-shadow: inset 0 0 0 1px #ff7878d9;
+}
+
+.rallye-hinweisKombo {
+  box-shadow: inset 0 0 0 1px #ffd23fe6;
+}
+
+.rallye-komboZahl {
+  color: #ffe14d;
+  font-size: 13px;
+}
+
+.rallye-hinweisText2 {
+  line-height: 1.25;
+}
+
+.rallye-hinweisPunkte {
+  color: #ffe7a3;
+  font-size: 13px;
+}
+
+.rallye-kette {
+  opacity: 0.9;
+  font-size: 14px;
+}
+
+.rallye-levelMeldung {
+  color: #ffe14d;
+  animation: 1.8s ease-out both rallye-tickerRein;
+  box-shadow: inset 0 0 0 1px #ffd23f99;
+}
+
+@keyframes rallye-tickerRein {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  12% {
+    opacity: 1;
+    transform: none;
+  }
+  80% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.rallye-countdown {
+  color: #ffe14d;
+  -webkit-text-stroke: 5px #00000040;
+  text-shadow: 0 10px #0003;
+  pointer-events: none;
+  font-size: clamp(90px, 20vw, 200px);
+  animation: 0.9s ease-out both rallye-countdownPuls;
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+@keyframes rallye-countdownPuls {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.2);
+  }
+  25% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  to {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+}
+
+.rallye-tacho {
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  pointer-events: none;
+  background: radial-gradient(circle, #0f1937bf 60%, #0f193766);
+  border: 3px solid #fff6;
+  border-radius: 50%;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 104px;
+  height: 104px;
+  display: flex;
+  position: absolute;
+}
+
+.rallye-tachoZahl {
+  font-variant-numeric: tabular-nums;
+  font-size: 34px;
+  line-height: 1;
+}
+
+.rallye-klein {
+  opacity: 0.8;
+  font-size: 13px;
+}
+
+.rallye-tippZone {
+  touch-action: none;
+  width: 50%;
+  position: absolute;
+  top: 84px;
+  bottom: 0;
+  right: 0;
+}
+
+.rallye-steuerZone {
+  left: calc(24px + env(safe-area-inset-left));
+  width: calc(50% - 24px - env(safe-area-inset-left));
+  touch-action: none;
+  height: 62%;
+  position: absolute;
+  bottom: 0;
+}
+
+.rallye-stickBasis {
+  left: var(--x, 66px);
+  top: var(--y, calc(100% - max(16px, env(safe-area-inset-bottom)) - 74px));
+  pointer-events: none;
+  opacity: 0.7;
+  background: radial-gradient(circle, #0f19372e, #0f193766);
+  border: 3px solid #ffffff73;
+  border-radius: 50%;
+  width: 128px;
+  height: 128px;
+  margin: -64px 0 0 -64px;
+  transition: opacity 0.15s;
+  position: absolute;
+}
+
+.rallye-stickBasis[data-aktiv='ja'] {
+  opacity: 1;
+}
+
+.rallye-stickPunkt {
+  background: radial-gradient(circle at 35% 30%, #fff, #dfe7f5 60%, #b9c6dd);
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  margin: -30px 0 0 -30px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  box-shadow: 0 6px 16px #00000059;
+}
+
+.rallye-pauseSchicht {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  background: #0a122899;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  position: absolute;
+  inset: 0;
+}
+
+.rallye-pauseKarte {
+  background: radial-gradient(120% 90% at 0 0, #1c2647 0%, #0b1220 70%);
+  border-radius: 28px;
+  flex-direction: column;
+  gap: 14px;
+  width: min(340px, 86vw);
+  padding: 26px;
+  display: flex;
+  box-shadow: 0 24px 60px #0006;
+}
+
+.rallye-pauseTitel {
+  text-align: center;
+  margin: 0 0 6px;
+  font-size: 34px;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rallye-tempoLinien {
+    display: none;
+  }
+}
+
+.rallye-menueDicht {
+  gap: 10px;
+  align-items: stretch;
+  width: 100%;
+  max-width: 580px;
+}
+
+.rallye-menueDicht .rallye-logo {
+  font-size: clamp(1.95rem, 1.35rem + 2.4vw, 3rem);
+}
+
+.rallye-menueDicht .rallye-wahl {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+}
+
+.rallye-titelBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rallye-zeile {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+}
+
+@media (max-width: 440px) {
+  .rallye-zeile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.rallye-chipKlein {
+  flex: 1 1 auto;
+  min-width: 38px;
+  min-height: 36px;
+  padding: 0 11px;
+  font-size: 0.92rem;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.rallye-lackLeiste {
+  padding: 5px 14px;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+}
+
+.rallye-lackPunkt {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 2px solid #ffffff59;
+  background: var(--lack);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+
+.rallye-lackPunkt[aria-pressed='true'] {
+  transform: scale(1.16);
+  border-color: #fff;
+  box-shadow: 0 0 0 2px #0b1220, 0 0 0 4px #ffe14d;
+}
+
+.rallye-lackPunkt:focus-visible {
+  outline-offset: 3px;
+  outline: 3px solid #ffe7a3;
+}
+
+.rallye-frageKarte[data-lang='ja'] {
+  min-width: 240px;
+  max-width: min(560px, 94vw);
+}
+
+.rallye-frageKarte[data-lang='ja'] .rallye-frageText {
+  white-space: normal;
+  text-align: center;
+  font-size: clamp(18px, 2.2vw, 24px);
+  line-height: 1.15;
+}
+
+.rallye-spurReihe[data-wort='ja'] {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.rallye-spurReihe[data-wort='ja'] .rallye-spurChip {
+  flex: 1 0 auto;
+  min-width: max-content;
+  font-size: clamp(13px, 1.4vw, 16px);
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+
+.rallye-modalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(9, 29, 46, 0.72);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.rallye-modal {
+  background: #10192e;
+  color: #f7faff;
+  border-radius: 22px;
+  width: min(560px, 100%);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-family: var(--font-spiel);
+  box-shadow: inset 0 0 0 1px #ffffff26, 0 24px 60px #00000080;
+}
+
+.rallye-modalKopf,
+.rallye-modalZeile,
+.rallye-modalFuss {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.rallye-modalTitel {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.rallye-modalSchliessen {
+  background: #ffffff14;
+  color: #f7faff;
+  border: 0;
+  border-radius: 10px;
+  width: 34px;
+  height: 34px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.rallye-modalLabel {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #c9d6f0;
+}
+
+.rallye-modalLink {
+  background: transparent;
+  border: 0;
+  color: #ffd23f;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.rallye-modalHinweis {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #9aa8c3;
+}
+
+.rallye-modalInput,
+.rallye-modalTextarea {
+  width: 100%;
+  background: #0a1020;
+  color: #f7faff;
+  border: 1px solid #ffffff29;
+  border-radius: 12px;
+  padding: 9px 12px;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.94rem;
+}
+
+.rallye-modalInput:focus,
+.rallye-modalTextarea:focus {
+  outline: 2px solid #ffd23f;
+  border-color: transparent;
+}
+
+.rallye-modalZaehler {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #fca5a5;
+}
+
+.rallye-modalZaehler[data-gueltig='ja'] {
+  color: #86efac;
+}
+
+.rallye-modalFuss {
+  margin-top: 6px;
+}
+
+.rallye-modalRechts {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.rallye-hauptSm {
+  color: #2a1400;
+  background: linear-gradient(#ffe7a3 0%, #ffc531 50%, #ff9d1c 100%);
+}
+
+.rallye-hauptSm:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.rallye-knopfGefahr {
+  background: linear-gradient(#b91c1c, #7f1d1d);
+}
+
+.rallye-eigenBereich {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.rallye-codeLeiste {
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.rallye-codeForm {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.rallye-codeInput {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  background: #0a1020;
+  color: #f7faff;
+  border: 1px solid #ffffff29;
+  border-radius: 10px;
+  padding: 0 10px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.rallye-codeInput:focus {
+  outline: 2px solid #ffd23f;
+  border-color: transparent;
+}
+
+.rallye-chipFest {
+  flex: 0 0 auto !important;
+}
+
+.rallye-lehrerPill {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.rallye-codeStatus {
+  margin: -2px 0 0;
+  font-size: 0.85rem;
+  color: #ffd23f;
+}
+
+.rallye-modalBreit {
+  width: min(760px, 100%);
+  max-height: 92dvh;
+  overflow-y: auto;
+}
+
+.rallye-modalSchmal {
+  width: min(440px, 100%);
+}
+
+.rallye-editorKopfGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 10px;
+}
+
+@media (max-width: 600px) {
+  .rallye-editorKopfGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.rallye-fachPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.rallye-fachPills .rallye-chipKlein {
+  flex: 1 1 auto;
+  min-height: 36px;
+  padding: 0 9px;
+  font-size: 0.82rem;
+}
+
+.rallye-schalterLeiste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  background: #ffffff0a;
+  border-radius: 12px;
+  padding: 8px 12px;
+}
+
+.rallye-schalter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: #e2e8f0;
+  cursor: pointer;
+}
+
+.rallye-schalter input {
+  width: 17px;
+  height: 17px;
+  accent-color: #ffb52e;
+}
+
+.rallye-modalAktionen {
+  display: flex;
+  gap: 12px;
+}
+
+.rallye-hint {
+  font-weight: 400;
+  color: #9aa8c3;
+  font-size: 0.82rem;
+}
+
+.rallye-importBox {
+  background: #ffffff08;
+  border: 1px dashed #ffffff2e;
+  border-radius: 14px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rallye-kartenListe {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 290px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.rallye-aufgabeKarte {
+  display: grid;
+  grid-template-columns: 24px 1.2fr 1fr 0.85fr 0.85fr 32px;
+  gap: 6px;
+  align-items: center;
+  background: #ffffff0a;
+  border-radius: 12px;
+  padding: 6px 8px;
+}
+
+@media (max-width: 660px) {
+  .rallye-aufgabeKarte {
+    grid-template-columns: 22px 1fr 32px;
+  }
+  .rallye-aufgabeKarte .rallye-karteInput {
+    grid-column: 2;
+  }
+}
+
+.rallye-aufgabeNr {
+  font-size: 0.82rem;
+  color: #9aa8c3;
+  text-align: center;
+  font-weight: 700;
+}
+
+.rallye-karteInput {
+  width: 100%;
+  min-width: 0;
+  background: #0a1020;
+  color: #f7faff;
+  border: 1px solid #ffffff24;
+  border-radius: 9px;
+  padding: 7px 9px;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.86rem;
+}
+
+.rallye-karteInput:focus {
+  outline: 2px solid #ffd23f;
+  border-color: transparent;
+}
+
+.rallye-karteRichtig {
+  border-color: #22c55e80;
+  background: #082015;
+}
+
+.rallye-karteWeg {
+  background: #ffffff12;
+  color: #fca5a5;
+  border: 0;
+  border-radius: 8px;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.rallye-karteWeg:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.rallye-knopfKlein {
+  min-height: 38px;
+  padding: 0 14px;
+  font-size: 0.9rem;
+  border-radius: 12px;
+}
+
+.rallye-aufgabePlus {
+  align-self: flex-start;
+}
+
+.rallye-modalFehler {
+  margin: 0;
+  color: #fca5a5;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.rallye-teilenModal {
+  align-items: center;
+  text-align: center;
+}
+
+.rallye-teilenName {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #ffe7a3;
+}
+
+.rallye-qrBox {
+  background: #ffffff;
+  padding: 14px;
+  border-radius: 18px;
+  display: inline-flex;
+  box-shadow: 0 10px 24px #0000004d;
+}
+
+.rallye-codeAnzeige {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rallye-codeGross {
+  font-size: 2rem;
+  letter-spacing: 0.18em;
+  color: #ffd23f;
+}
